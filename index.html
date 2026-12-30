@@ -56,6 +56,7 @@ h1 span{display:block;font-size:.43em;letter-spacing:.32em;text-transform:upperc
 .clock strong{display:block;font-size:29px;font-weight:400;color:#f4f7fb}
 .clock span{font:9px Arial,sans-serif;letter-spacing:.16em;color:#aebed0;text-transform:uppercase}
 .footer{text-align:center;color:#91a4ba;font:11px Arial,sans-serif;letter-spacing:.12em;margin-top:30px}
+.invitation-video {width: 100%;max-width: 600px;display: block;margin: 25px auto;border: 2px solid #c5d1df;border-radius: 12px;box-shadow: 0 10px 30px #0008;}
 .music{position:fixed;right:16px;bottom:16px;z-index:5;border:1px solid #9fb1c5;background:#0b2039;color:#eaf0f6;border-radius:50px;padding:12px 15px;font:11px Arial,sans-serif;letter-spacing:.08em;box-shadow:0 6px 20px #0008}
 .modal{display:none;position:fixed;inset:0;background:#020914dd;z-index:10;align-items:center;justify-content:center;padding:18px}
 .modal.show{display:flex}
@@ -86,7 +87,13 @@ input,select{width:100%;padding:12px;background:#07172c;border:1px solid #647b95
 
   <section class="invite" id="invitation">
     <div class="card">
-      <div class="overline">With joyful hearts, we invite you to celebrate</div>
+      HTML
+<div class="overline">With joyful hearts, we invite you to celebrate</div>
+
+<video controls playsinline preload="metadata" style="width:100%; max-width:600px; display:block; margin:25px auto; border-radius:12px;">
+    <source src="./Pink%20and%20blue%20floral%2018%20birthday.mp4" type="video/mp4">
+    Your browser does not support video playback.
+</video>
       <div class="rule"></div>
       <div class="overline">The 18th Birthday of</div>
       <div class="name">Edreah<br>Alibawan</div>
