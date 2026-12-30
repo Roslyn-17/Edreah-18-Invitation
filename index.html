@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#08182e">
+<title>Edreah's 18th Birthday</title>
+<style>
+:root{--navy:#07172c;--navy2:#102b4b;--silver:#d9e2ec;--muted:#a9b8ca;--gold:#b9c8d8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at 50% 15%,#1c3c60 0,#0b2039 36%,#050e1b 100%);color:#f5f8fc;font-family:Georgia,'Times New Roman',serif;min-height:100vh}
+button,a{font:inherit}
+button{cursor:pointer}
+.stars{position:fixed;inset:0;pointer-events:none;opacity:.45;background-image:radial-gradient(1px 1px at 20% 30%,#fff 99%,transparent),radial-gradient(1px 1px at 70% 18%,#dce8f5 99%,transparent),radial-gradient(1px 1px at 85% 65%,#fff 99%,transparent),radial-gradient(1px 1px at 35% 80%,#fff 99%,transparent);background-size:230px 190px;z-index:0}
+.wrap{position:relative;z-index:1;max-width:760px;margin:auto;padding:22px 16px 54px}
+.topline{text-align:center;letter-spacing:.35em;text-transform:uppercase;color:var(--muted);font:11px Arial,sans-serif;margin:12px 0 20px}
+.hero{min-height:83vh;display:grid;place-items:center;text-align:center}
+.envelope-area{width:min(100%,440px)}
+.envelope{position:relative;width:100%;height:250px;margin:28px auto 24px;perspective:900px;cursor:pointer;filter:drop-shadow(0 22px 25px #0008)}
+.env-back{position:absolute;inset:25px 0 0;background:linear-gradient(135deg,#cbd6e2,#71859b);border-radius:10px}
+.env-front{position:absolute;inset:25px 0 0;background:linear-gradient(145deg,#233f60,#0b2038);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);border:1px solid #aebdce}
+.flap{position:absolute;top:25px;left:0;width:100%;height:58%;background:linear-gradient(145deg,#dfe7ef,#879bb0);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform 1s ease;z-index:3}
+.seal{position:absolute;z-index:4;left:50%;top:52%;transform:translate(-50%,-50%);width:65px;height:65px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#f1f5fa,#8799ad);color:#10243c;font-size:27px;border:2px solid #f5f8fc;box-shadow:0 4px 14px #0007}
+.envelope.open .flap{transform:rotateX(180deg)}
+.envelope.open .seal{opacity:0;transition:opacity .3s}
+.kicker{font:11px Arial,sans-serif;letter-spacing:.38em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:clamp(42px,10vw,76px);line-height:.98;font-weight:400;margin:15px 0;color:#f5f8fc;text-shadow:0 4px 28px #a8c4e755}
+h1 span{display:block;font-size:.43em;letter-spacing:.32em;text-transform:uppercase;color:#c6d3e2;margin-bottom:14px}
+.open-hint{color:var(--muted);font:13px Arial,sans-serif;letter-spacing:.08em}
+.invite{display:none;animation:rise .9s ease both}
+.invite.show{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.card{position:relative;border:1px solid #9eafc4;border-radius:4px;padding:clamp(26px,6vw,54px) clamp(18px,6vw,52px);background:linear-gradient(150deg,#142d4aee,#07172cf2);box-shadow:0 20px 70px #0008;overflow:hidden;text-align:center}
+.card:before,.card:after{content:"✦";position:absolute;color:#aebed0;font-size:24px;opacity:.7}
+.card:before{top:15px;left:17px}.card:after{bottom:15px;right:17px}
+.rule{height:1px;background:linear-gradient(90deg,transparent,#c4d0dd,transparent);margin:22px 0}
+.overline{font:11px Arial,sans-serif;letter-spacing:.36em;text-transform:uppercase;color:#b9c8d8}
+.name{font-size:clamp(45px,11vw,82px);font-weight:400;line-height:1.05;margin:17px 0 8px;color:#f4f7fb}
+.age{font-size:clamp(78px,18vw,130px);line-height:.95;color:#c7d4e2;text-shadow:0 0 32px #d9e8ff44;margin:10px 0}
+.age small{display:block;font:12px Arial,sans-serif;letter-spacing:.5em;text-transform:uppercase;margin-top:15px;color:#c4d0dc}
+.message{font-size:17px;line-height:1.8;color:#d9e2ec;max-width:510px;margin:18px auto}
+.details{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:30px 0}
+.detail{padding:16px 8px;border-top:1px solid #8295aa;border-bottom:1px solid #8295aa}
+.detail b{display:block;font:10px Arial,sans-serif;letter-spacing:.25em;color:#aebed0;text-transform:uppercase;margin-bottom:9px}
+.detail span{font-size:18px;color:#f2f5f9}
+.venue{font-size:24px;margin-top:8px;color:#eef3f8}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:26px 0 10px}
+.btn{border:1px solid #c5d1df;background:#dce5ee;color:#0a1d34;text-decoration:none;padding:14px 22px;min-width:155px;font:12px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;transition:.2s}
+.btn:hover{background:#fff;transform:translateY(-2px)}
+.btn.secondary{background:transparent;color:#e7edf4}
+.countdown{margin:28px auto 0;max-width:470px}
+.countdown-label{font:10px Arial,sans-serif;letter-spacing:.3em;color:#aebed0;text-transform:uppercase}
+.clock{display:flex;justify-content:center;gap:12px;margin-top:13px}
+.clock div{min-width:62px}
+.clock strong{display:block;font-size:29px;font-weight:400;color:#f4f7fb}
+.clock span{font:9px Arial,sans-serif;letter-spacing:.16em;color:#aebed0;text-transform:uppercase}
+.footer{text-align:center;color:#91a4ba;font:11px Arial,sans-serif;letter-spacing:.12em;margin-top:30px}
+.music{position:fixed;right:16px;bottom:16px;z-index:5;border:1px solid #9fb1c5;background:#0b2039;color:#eaf0f6;border-radius:50px;padding:12px 15px;font:11px Arial,sans-serif;letter-spacing:.08em;box-shadow:0 6px 20px #0008}
+.modal{display:none;position:fixed;inset:0;background:#020914dd;z-index:10;align-items:center;justify-content:center;padding:18px}
+.modal.show{display:flex}
+.modal-box{width:min(100%,420px);background:#102944;border:1px solid #b7c5d5;padding:25px;color:#f4f7fb;box-shadow:0 20px 60px #000}
+.modal h2{font-weight:400;text-align:center;margin-top:0}
+label{display:block;font:11px Arial,sans-serif;letter-spacing:.1em;color:#c3d0de;margin:15px 0 6px}
+input,select{width:100%;padding:12px;background:#07172c;border:1px solid #647b95;color:#fff;border-radius:0;font:15px Arial,sans-serif}
+.modal-actions{display:flex;gap:10px;margin-top:20px}.modal-actions button{flex:1}
+.smallnote{font:11px Arial,sans-serif;color:#9fb0c3;line-height:1.5;margin-top:12px}
+@media(max-width:480px){.hero{min-height:78vh}.envelope{height:220px}.details{gap:9px}.detail span{font-size:16px}.btn{width:100%}.actions{gap:9px}.clock{gap:7px}.clock div{min-width:55px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<main class="wrap">
+  <div class="topline">A special celebration awaits</div>
+  <section class="hero" id="opening">
+    <div class="envelope-area">
+      <div class="kicker">You are cordially invited</div>
+      <h1><span>Celebrate with us</span>Edreah</h1>
+      <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open invitation">
+        <div class="env-back"></div><div class="flap"></div><div class="env-front"></div><div class="seal">E</div>
+      </div>
+      <div class="open-hint">TAP THE ENVELOPE TO OPEN YOUR INVITATION</div>
+    </div>
+  </section>
+
+  <section class="invite" id="invitation">
+    <div class="card">
+      <div class="overline">With joyful hearts, we invite you to celebrate</div>
+      <div class="rule"></div>
+      <div class="overline">The 18th Birthday of</div>
+      <div class="name">Edreah<br>Alibawan</div>
+      <div class="age">18<small>Chapter Eighteen</small></div>
+      <p class="message">A new chapter, a beautiful milestone, and a night to remember. Your presence will make this celebration even more special.</p>
+      <div class="rule"></div>
+      <div class="details">
+        <div class="detail"><b>Date</b><span>Monday<br>June 28, 2027</span></div>
+        <div class="detail"><b>Time</b><span>Time to be announced</span></div>
+      </div>
+      <div class="overline">The celebration will be held at</div>
+      <div class="venue">Sugar Land</div>
+      <div class="actions">
+        <button class="btn" id="rsvpOpen">RSVP</button>
+        <a class="btn secondary" href="https://www.google.com/maps/search/?api=1&query=Sugar+Land" target="_blank" rel="noopener">View Location</a>
+      </div>
+      <div class="countdown">
+        <div class="countdown-label">Counting down to the celebration</div>
+        <div class="clock">
+          <div><strong id="days">---</strong><span>Days</span></div>
+          <div><strong id="hours">--</strong><span>Hours</span></div>
+          <div><strong id="minutes">--</strong><span>Minutes</span></div>
+          <div><strong id="seconds">--</strong><span>Seconds</span></div>
+        </div>
+      </div>
+      <div class="rule"></div>
+      <div class="overline">We look forward to celebrating with you</div>
+    </div>
+    <div class="footer">EDREAH ALIBAWAN · JUNE 28, 2027</div>
+  </section>
+</main>
+
+<button class="music" id="musicBtn" aria-label="Toggle background music">♫ Music: Off</button>
+
+<div class="modal" id="rsvpModal" role="dialog" aria-modal="true" aria-labelledby="rsvpTitle">
+  <div class="modal-box">
+    <h2 id="rsvpTitle">Kindly RSVP</h2>
+    <p class="smallnote">Please let us know if you can join the celebration.</p>
+    <form id="rsvpForm">
+      <label for="guestName">YOUR NAME</label><input id="guestName" required placeholder="Enter your name">
+      <label for="attendance">WILL YOU ATTEND?</label>
+      <select id="attendance"><option value="Yes, I'll be there">Joyfully accepts</option><option value="Sorry, unable to attend">Regretfully declines</option></select>
+      <label for="guestCount">NUMBER OF GUESTS (INCLUDING YOU)</label>
+      <select id="guestCount"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+      <div class="modal-actions">
+        <button class="btn" type="submit">Send RSVP</button>
+        <button class="btn secondary" type="button" id="rsvpClose">Close</button>
+      </div>
+      <div class="smallnote">This opens your messaging app with the RSVP details ready to send. You can choose the celebrant or organizer as recipient.</div>
+    </form>
+  </div>
+</div>
+
+<script>
+const envelope=document.getElementById('envelope');
+function openInvite(){
+  envelope.classList.add('open');
+  setTimeout(()=>{document.getElementById('opening').style.display='none';document.getElementById('invitation').classList.add('show');window.scrollTo({top:0,behavior:'smooth'});},550);
+}
+envelope.addEventListener('click',openInvite);
+envelope.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openInvite();}});
+const target=new Date('2027-06-28T18:00:00+08:00').getTime();
+function tick(){
+ const diff=target-Date.now();const vals=diff>0?[Math.floor(diff/86400000),Math.floor(diff/3600000)%24,Math.floor(diff/60000)%60,Math.floor(diff/1000)%60]:[0,0,0,0];
+ ['days','hours','minutes','seconds'].forEach((id,i)=>document.getElementById(id).textContent=String(vals[i]).padStart(2,'0'));
+}
+tick();setInterval(tick,1000);
+
+const modal=document.getElementById('rsvpModal');
+document.getElementById('rsvpOpen').onclick=()=>modal.classList.add('show');
+document.getElementById('rsvpClose').onclick=()=>modal.classList.remove('show');
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show')});
+document.getElementById('rsvpForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const n=document.getElementById('guestName').value.trim();
+ const a=document.getElementById('attendance').value;
+ const c=document.getElementById('guestCount').value;
+ const msg=`RSVP for Edreah Alibawan's 18th Birthday%0AName: ${encodeURIComponent(n)}%0AAttendance: ${encodeURIComponent(a)}%0AGuest count: ${c}`;
+ window.open(`https://wa.me/?text=${msg}`,'_blank');
+ modal.classList.remove('show');
+});
+
+// Original soft ambient tones generated in-browser; playback begins only after a guest taps the music button.
+let audioCtx=null,oscillators=[],musicOn=false,master=null,toneTimer=null;
+function startMusic(){
+ audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+ if(audioCtx.state==='suspended')audioCtx.resume();
+ master=audioCtx.createGain();master.gain.value=.035;master.connect(audioCtx.destination);
+ const notes=[261.63,329.63,392.00,329.63,293.66,349.23,440.00,349.23];let i=0;
+ function playNote(){
+   if(!musicOn)return;
+   const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+   osc.type='sine';osc.frequency.value=notes[i%notes.length];
+   gain.gain.setValueAtTime(0,audioCtx.currentTime);
+   gain.gain.linearRampToValueAtTime(1,audioCtx.currentTime+.45);
+   gain.gain.linearRampToValueAtTime(0,audioCtx.currentTime+2.1);
+   osc.connect(gain);gain.connect(master);osc.start();osc.stop(audioCtx.currentTime+2.2);
+   i++;toneTimer=setTimeout(playNote,1100);
+ }
+ playNote();
+}
+function stopMusic(){clearTimeout(toneTimer);if(master){master.gain.setTargetAtTime(0,audioCtx.currentTime,.15)}}
+document.getElementById('musicBtn').onclick=()=>{
+ musicOn=!musicOn;
+ if(musicOn){startMusic();document.getElementById('musicBtn').textContent='♫ Music: On';}
+ else{stopMusic();document.getElementById('musicBtn').textContent='♫ Music: Off';}
+};
+</script>
+</body>
+</html>
